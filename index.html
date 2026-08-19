@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eee5d5">
+  <title>Qoder 七夕明信片</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#postcard-stage">跳到明信片</a>
+
+  <header class="site-header" aria-label="作品信息">
+    <div class="brand-lockup">
+      <img class="brand-logo" src="assets/qoder-logo.png" alt="Qoder">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span>七夕明信片</span>
+    </div>
+  </header>
+
+  <main class="postcard-stage" id="postcard-stage">
+    <header class="stage-heading">
+      <h1>所念之人，<span>终可抵达。</span></h1>
+      <p>你的明信片做好了。</p>
+    </header>
+
+    <section class="postcard-workbench" aria-labelledby="postcard-title">
+      <h2 class="sr-only" id="postcard-title">可翻转七夕明信片</h2>
+
+      <div class="postcard-shadow" aria-hidden="true"></div>
+      <button
+        class="postcard-toggle"
+        id="postcard-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-describedby="flip-instruction"
+      >
+        <span class="postcard-card">
+          <span class="postcard-face postcard-front">
+            <span class="paper-fibres" aria-hidden="true"></span>
+            <img class="postcard-art" id="postcard-art" src="assets/postcard-front.png" alt="根据真实内容创作的七夕明信片正面插画">
+            <span class="front-window" aria-hidden="true"></span>
+            <span class="front-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="front-kicker" aria-hidden="true">
+              <b>七月初七</b>
+              <small>QIXI · 2026</small>
+            </span>
+            <span class="front-serial" id="front-serial"></span>
+            <span class="front-caption">
+              <b>Qoder 七夕明信片</b>
+              <small>TRUE WORDS / ONE POSTCARD</small>
+            </span>
+            <span class="front-seal" aria-hidden="true"><i>真</i><i>意</i><i>可</i><i>寄</i></span>
+          </span>
+
+          <span class="postcard-face postcard-back">
+            <span class="paper-fibres" aria-hidden="true"></span>
+            <span class="back-border" aria-hidden="true"></span>
+            <span class="back-divider" aria-hidden="true"></span>
+
+            <span class="back-message-column">
+              <span class="back-salutation"><b id="back-recipient"></b>，见字：</span>
+              <span class="back-message" id="back-message"></span>
+              <span class="back-signoff">
+                <small>谨此寄笺</small>
+                <b id="back-sender"></b>
+              </span>
+            </span>
+
+            <span class="back-route-column">
+              <span class="postage-cluster" aria-hidden="true">
+                <img class="postage-stamp" src="assets/qixi-stamp.png" alt="">
+                <span class="postal-mark">
+                  <span class="postal-ring"><b>星桥</b><i>07·07</i><em>2026</em></span>
+                  <span class="postal-waves"><i></i><i></i><i></i></span>
+                </span>
+              </span>
+              <span class="route-copy">
+                <small>收</small>
+                <b id="route-recipient"></b>
+                <i></i><i></i>
+              </span>
+              <span class="route-meta">
+                <b id="back-serial"></b>
+                <time id="back-date"></time>
+              </span>
+            </span>
+
+            <span class="back-side-note" aria-hidden="true">此栏通信</span>
+            <span class="back-publisher-seal" aria-hidden="true">Qoder 印</span>
+          </span>
+        </span>
+      </button>
+
+      <div class="flip-instruction" id="flip-instruction">
+        <span class="flip-state" id="flip-state">现在是正面</span>
+        <span aria-hidden="true">↻</span>
+        <span>点明信片翻面</span>
+      </div>
+
+      <div class="primary-actions" aria-label="明信片操作">
+        <button class="primary-button" id="flip-button" type="button">翻到背面</button>
+      </div>
+    </section>
+
+    <aside class="share-panel" aria-labelledby="share-title">
+      <div>
+        <p class="eyebrow">可领 500 -20,000 Credits</p>
+        <h2 id="share-title">分享到小红书。</h2>
+        <p>带 #七夕明信片，艾特 @Qoder。分享图片可直接下载，再贴张在 Qoder 的对话截图就好。</p>
+      </div>
+
+      <div class="share-actions">
+        <button class="primary-button" id="download-social-set" type="button">下载图片</button>
+        <a class="primary-button" id="open-xiaohongshu" href="https://www.xiaohongshu.com/login" target="_blank" rel="noopener noreferrer">打开小红书</a>
+        <button class="text-button" id="copy-caption" type="button">复制文案</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>一句话的事。</p>
+    <div class="site-footer-links">
+      <p>Qoder IDE国际版，浏览器打开：https://qoder.s.gy/77</p>
+      <p>Qoder CN IDE 中国版，浏览器打开：https://qoder.s.gy/77cn</p>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="page-status" role="status" aria-live="polite"></p>
+
+  <script id="postcard-data" type="application/json">
+    {
+      "recipient": "帆帆",
+      "message": "今夕只想与你说一句话：你在我眼中闪闪发光。这话不是客套，是我当真看见的你。便这样写给你，愿你收下，也请记着这句话。",
+      "shareHook": "想与你说的一句话：你在我眼中闪闪发光",
+      "sender": "景景",
+      "date": "2026年8月19日",
+      "serial": "QX-2026-0819-0247"
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
